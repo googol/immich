@@ -97,6 +97,10 @@ export const getKyselyConfig = (
         ssl: config.ssl,
         ...options,
       }),
+      onReserveConnection: params.setRole === undefined ? undefined : async (connection: DatabaseConnection) => {
+        const query = CompiledQuery.raw(`SET ROLE ${params.setRole}`)
+        await connection.executeQuery(query)
+      },
     }),
     log(event) {
       if (event.level === 'error') {

@@ -392,6 +392,7 @@ export type VectorExtension = (typeof VECTOR_EXTENSIONS)[number];
 export type DatabaseConnectionURL = {
   connectionType: 'url';
   url: string;
+  setRole?: string;
 };
 
 export type DatabaseConnectionParts = {
@@ -402,6 +403,7 @@ export type DatabaseConnectionParts = {
   password: string;
   database: string;
   ssl?: DatabaseSslMode;
+  setRole?: string;
 };
 
 export type DatabaseConnectionParams = DatabaseConnectionURL | DatabaseConnectionParts;

@@ -174,6 +174,10 @@ export class EnvDto {
 
   @IsString()
   @Optional()
+  DB_SET_ROLE?: string;
+
+  @IsString()
+  @Optional()
   NO_COLOR?: string;
 
   @IsString()

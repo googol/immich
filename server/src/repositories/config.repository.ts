@@ -200,7 +200,7 @@ const getEnv = (): EnvData => {
   }
 
   const databaseConnection: DatabaseConnectionParams = dto.DB_URL
-    ? { connectionType: 'url', url: dto.DB_URL }
+    ? { connectionType: 'url', url: dto.DB_URL, setRole: dto.DB_SET_ROLE || undefined }
     : {
         connectionType: 'parts',
         host: dto.DB_HOSTNAME || 'database',
@@ -209,6 +209,7 @@ const getEnv = (): EnvData => {
         password: dto.DB_PASSWORD || 'postgres',
         database: dto.DB_DATABASE_NAME || 'immich',
         ssl: dto.DB_SSL_MODE || undefined,
+        setRole: dto.DB_SET_ROLE || undefined,
       };
 
   let vectorExtension: VectorExtension | undefined;
